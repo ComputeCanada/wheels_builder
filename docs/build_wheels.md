@@ -14,7 +14,7 @@ This script will:
 ## Usage
 
 ```bash
-Usage: build_wheel.sh --package <python package name>
+Usage: build_wheel.sh --package <python package name>[==<version>]
          [--version <specific version>]
          [--python <comma separated list of python versions>]
          [--recursive=<1|0>]
@@ -32,7 +32,7 @@ Usage: build_wheel.sh --package <python package name>
 
 | Option | Description | Default |
 | :--- | :--- | :--- |
-| `--package <name>` | Python package name to build (**required**). | |
+| `--package <name>[==<version>]` | Python package name to build, optionally with `==<version>` (**required**). | |
 | `--version <version>` | Specific version to build. If omitted, downloads latest from PyPI. | Latest |
 | `--python <versions>` | Comma-separated list of Python versions to build for (e.g. `3.11,3.12`). | Available versions in current StdEnv |
 | `--recursive <1\|0>` | Whether to recursively build downloaded dependencies. | `1` (enabled) |

@@ -13,7 +13,7 @@ Packages distributed as binary wheels often carry `manylinux` tags in their file
 
 ```bash
 Usage: unmanylinuxize.sh 
-  --package <package name> 
+  --package <package name>[==<version>] 
   [--version <version>]
   [--python <comma separated list of python versions>]
   [--add_path <rpath>]
@@ -25,7 +25,7 @@ Usage: unmanylinuxize.sh
 
 | Option | Description |
 | :--- | :--- |
-| `--package <name>` | Python package name (**required** unless `--url` is specified). |
+| `--package <name>[==<version>]` | Python package name, optionally with `==<version>` (**required** unless `--url` is specified). |
 | `--version <version>` | Package version to download (defaults to latest if omitted). |
 | `--python <versions>` | Comma-separated list of Python versions to download for. Defaults to all active Python versions in the current StdEnv. |
 | `--add_path <rpath>` | Additional directory path(s) to append to the RPATH using `setrpaths --add_path <rpath> --any_interpreter`. |
