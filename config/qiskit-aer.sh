@@ -1,5 +1,4 @@
-# Use 755381a as it fixes some important issues in place of 0.17.2
-PACKAGE_DOWNLOAD_ARGUMENT="git+https://github.com/Qiskit/qiskit-aer.git@755381a"
+PACKAGE_DOWNLOAD_ARGUMENT="git+https://github.com/Qiskit/qiskit-aer.git@${VERSION:?version required}"
 MODULE_BUILD_DEPS='flexiblas openmpi spdlog muparserx'
 MODULE_RUNTIME_DEPS="symengine"
 PRE_BUILD_COMMANDS='

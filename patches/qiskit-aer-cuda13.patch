@@ -1,0 +1,36 @@
+diff --git a/cmake/FindPybind11.cmake b/cmake/FindPybind11.cmake
+--- a/cmake/FindPybind11.cmake
++++ b/cmake/FindPybind11.cmake
+@@ -91,7 +91,8 @@ function(basic_pybind11_add_module target_name)
+     set_target_properties(${target_name} PROPERTIES CXX_VISIBILITY_PRESET "hidden")
+     set_target_properties(${target_name} PROPERTIES CUDA_VISIBILITY_PRESET "hidden")
+     set_target_properties(${target_name} PROPERTIES
+-        CXX_STANDARD 14
++        CXX_STANDARD 17
++        CUDA_STANDARD 17
+         LINKER_LANGUAGE CXX)
+     # Warning: Do not merge PROPERTIES when one of the variables can be empty, it breaks
+     # the rest of the properties so they are not properly added.
+diff --git a/src/simulators/statevector/chunk/thrust_kernels.hpp b/src/simulators/statevector/chunk/thrust_kernels.hpp
+--- a/src/simulators/statevector/chunk/thrust_kernels.hpp
++++ b/src/simulators/statevector/chunk/thrust_kernels.hpp
+@@ -1,3 +1,4 @@
++#include "thrust_compat.hpp"
+ /**
+  * This code is part of Qiskit.
+  *
+diff --git a/src/thrust_compat.hpp b/src/thrust_compat.hpp
+new file mode 100644
+--- /dev/null
++++ b/src/thrust_compat.hpp
+@@ -0,0 +1,10 @@
++#pragma once
++#if __has_include(<thrust/version.h>)
++#include <thrust/version.h>
++#if THRUST_MAJOR_VERSION >= 3
++namespace thrust {
++template <typename A, typename R> struct unary_function { using argument_type = A; using result_type = R; };
++template <typename A1, typename A2, typename R> struct binary_function { using first_argument_type = A1; using second_argument_type = A2; using result_type = R; };
++}
++#endif
++#endif
