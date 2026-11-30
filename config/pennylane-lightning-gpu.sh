@@ -1,5 +1,5 @@
-MODULE_BUILD_DEPS="cmake cuda/12.9 cuquantum flexiblas openmpi"
-MODULE_RUNTIME_DEPS='cuda/12.9 cuquantum'
+MODULE_BUILD_DEPS="cmake cuda/13 cuquantum flexiblas openmpi"
+MODULE_RUNTIME_DEPS='cuda/13 cuquantum'
 PYTHON_DEPS="pybind11 nanobind scipy"
 PACKAGE_DOWNLOAD_ARGUMENT="https://github.com/PennyLaneAI/pennylane-lightning/archive/refs/tags/v${VERSION:?version required}.tar.gz"
 PRE_BUILD_COMMANDS="
