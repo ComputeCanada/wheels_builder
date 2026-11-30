@@ -1,1 +1,2 @@
 PYTHON_IMPORT_NAME='pytrec_eval'
+PRE_BUILD_COMMANDS='export CFLAGS="${CFLAGS} -std=gnu17"'
