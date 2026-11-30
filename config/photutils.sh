@@ -1,1 +1,1 @@
-PYTHON_DEPS='extension_helpers'
+PYTHON_DEPS='extension_helpers scipy'
