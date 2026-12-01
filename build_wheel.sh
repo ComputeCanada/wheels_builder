@@ -150,7 +150,6 @@ PRE_BUILD_COMMANDS_DEFAULT='sed -i -e "s/\([^\.]\)distutils.core/\1setuptools/g"
 
 PYTHON_DEPS_DEFAULT="setuptools>=80 pip>=26.3"
 MODULE_BUILD_DEPS_DEFAULT="$NUMPY_MODULE python-build-bundle pytest cython/$CYTHON_VERSION rust"
-CARGO_BUILD_JOBS=default
 
 PYTHON27_ONLY="cogent OBITools gdata qcli emperor preprocess Amara pysqlite IPTest ipaddress functools32 blmath bamsurgeon"
 if [[ $PYTHON27_ONLY =~ " $PACKAGE " ]]; then
@@ -165,14 +164,17 @@ fi
 
 # define common cuda compute capabilities
 if [[ "$EBVERSIONGENTOO" -ge 2026 ]]; then
-	export TORCH_CUDA_ARCH_LIST="8.0;9.0;10.0+PTX" # for torch and others using it
-	export CUDAARCHS="80-real;90-real;100" # for cmake, used to set CMAKE_CUDA_ARCHITECTURES
+	TORCH_CUDA_ARCH_LIST="8.0;9.0;10.0+PTX" # for torch and others using it
+	CUDAARCHS="80-real;90-real;100" # for cmake, used to set CMAKE_CUDA_ARCHITECTURES
 else
-	export TORCH_CUDA_ARCH_LIST="8.0;9.0+PTX" # for torch and others using it
-	export CUDAARCHS="80-real;90" # for cmake, used to set CMAKE_CUDA_ARCHITECTURES
+	TORCH_CUDA_ARCH_LIST="8.0;9.0+PTX" # for torch and others using it
+	CUDAARCHS="80-real;90" # for cmake, used to set CMAKE_CUDA_ARCHITECTURES
 fi
-
-export CARGO_BUILD_JOBS=default
+PRE_SETUP_COMMANDS_DEFAULT="
+	export CARGO_BUILD_JOBS=\"${SLURM_CPUS_PER_TASK:-1}\";
+	export TORCH_CUDA_ARCH_LIST=\"$TORCH_CUDA_ARCH_LIST\";
+	export CUDAARCHS=\"$CUDAARCHS\";
+"
 
 CONFIGDIR=$SCRIPT_DIR/config
 PACKAGE_PATTERN=$(echo $PACKAGE | sed -e 's/[_-]/\?/g') # Ignores packages with - or _ replace with ? char for pattern.
@@ -333,6 +335,9 @@ function setup()
 	fi
 	if [[ -n "$MODULE_BUILD_DEPS" ]]; then
 		log_command module load $MODULE_BUILD_DEPS
+	fi
+	if [[ ! -z "$PRE_SETUP_COMMANDS_DEFAULT" ]]; then
+		log_command $PRE_SETUP_COMMANDS_DEFAULT
 	fi
 	if [[ ! -z "$PRE_SETUP_COMMANDS" ]]; then
 		log_command $PRE_SETUP_COMMANDS
